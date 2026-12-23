@@ -114,7 +114,7 @@ export function IntroHero({
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 font-serif text-5xl font-semibold uppercase leading-[0.94] tracking-[-0.02em] text-white/80 sm:text-7xl lg:text-[7.25rem]"
+            className="mt-3 font-serif text-4xl font-semibold uppercase leading-[0.94] tracking-[-0.02em] text-white/80 sm:text-7xl lg:text-[7.25rem]"
             style={{
               maskImage:
                 "linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 22%, rgba(0,0,0,0.22) 42%, rgba(0,0,0,0.04) 62%, rgba(0,0,0,0) 80%)",

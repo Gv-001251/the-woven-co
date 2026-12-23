@@ -33,12 +33,12 @@ export function CategoryNavigation({ onSelectStyle }: CategoryNavigationProps) {
           </div>
         </motion.div>
 
-        {/* Two-column layout: Compact list on the left, Hover preview image on the right */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Compact list of categories */}
+        {/* Responsive Layout: Stacked on mobile, 2-column on desktop */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
+          {/* Categories List */}
           <div className="divide-y divide-charcoal/15 border-y border-charcoal/15 lg:col-span-7">
             {STYLE_NAV_CATEGORIES.map((category, idx) => {
-              const isHovered = hoveredId === category.id;
+              const isActive = hoveredId === category.id;
               return (
                 <motion.div
                   key={category.id}
@@ -53,15 +53,16 @@ export function CategoryNavigation({ onSelectStyle }: CategoryNavigationProps) {
                     onMouseOver={() => setHoveredId(category.id)}
                     onPointerEnter={() => setHoveredId(category.id)}
                     onFocus={() => setHoveredId(category.id)}
-                    onClick={() =>
-                      onSelectStyle(category.filterSlug, category.targetSection)
-                    }
-                    className="group relative flex w-full items-baseline justify-between gap-4 py-4 text-left transition-all duration-300 sm:py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+                    onClick={() => {
+                      setHoveredId(category.id);
+                      onSelectStyle(category.filterSlug, category.targetSection);
+                    }}
+                    className="group relative flex w-full items-baseline justify-between gap-4 py-3.5 text-left transition-all duration-300 sm:py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
                   >
                     <div className="transition-transform duration-300 ease-out group-hover:translate-x-2">
                       <span
-                        className={`block font-serif text-xl font-semibold uppercase tracking-wide transition-colors sm:text-2xl lg:text-[1.75rem] ${
-                          isHovered
+                        className={`block font-serif text-lg font-semibold uppercase tracking-wide transition-colors sm:text-2xl lg:text-[1.75rem] ${
+                          isActive
                             ? "text-terracotta"
                             : "text-charcoal group-hover:text-terracotta"
                         }`}
@@ -78,9 +79,12 @@ export function CategoryNavigation({ onSelectStyle }: CategoryNavigationProps) {
             })}
           </div>
 
-          {/* Right Column: Clean, high-impact hover preview image */}
-          <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
-            <div className="relative aspect-[3/4] w-full max-w-[340px] overflow-hidden rounded-[22px] bg-stone shadow-lg">
+          {/* Preview image: Responsive on both mobile and desktop */}
+          <div className="flex flex-col items-center justify-center lg:col-span-5 lg:items-end">
+            <div
+              onClick={() => onSelectStyle(activeCategory.filterSlug, activeCategory.targetSection)}
+              className="group relative aspect-[4/5] w-full max-w-[280px] cursor-pointer overflow-hidden rounded-[20px] sm:rounded-[22px] bg-stone shadow-lg transition-transform duration-300 hover:scale-[1.02] sm:max-w-[340px]"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeCategory.id}
@@ -94,9 +98,18 @@ export function CategoryNavigation({ onSelectStyle }: CategoryNavigationProps) {
                     src={activeCategory.previewImage}
                     alt={activeCategory.previewAlt}
                     fill
-                    sizes="340px"
-                    className="object-cover"
+                    sizes="(max-width: 640px) 280px, 340px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-80" />
+                  <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-white">
+                    <span className="font-serif text-sm uppercase tracking-wider font-medium">
+                      {activeCategory.title}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/20">
+                      Explore
+                    </span>
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>
