@@ -11,7 +11,6 @@ import { CategoryNavigation } from "@/components/CategoryNavigation";
 import { BrandCampaign } from "@/components/BrandCampaign";
 import { CustomerStories } from "@/components/CustomerStories";
 import { EditorialStory } from "@/components/EditorialStory";
-import { NewsletterSection } from "@/components/NewsletterSection";
 import { Footer } from "@/components/Footer";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { StoryModal } from "@/components/StoryModal";
@@ -93,9 +92,6 @@ export default function HomePage() {
 
           {/* Section 08 — Editorial / Brand Story */}
           <EditorialStory onDiscoverStory={() => setStoryOpen(true)} />
-
-          {/* Section 09 — Newsletter & Final CTA */}
-          <NewsletterSection />
         </main>
 
         {/* Section 10 — Footer */}

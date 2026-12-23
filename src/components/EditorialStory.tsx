@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 
 interface EditorialStoryProps {
   onDiscoverStory: () => void;
@@ -11,8 +10,8 @@ interface EditorialStoryProps {
 
 export function EditorialStory({ onDiscoverStory }: EditorialStoryProps) {
   return (
-    <section id="story" className="px-3 py-10 sm:px-6 sm:py-16">
-      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[28px] border border-charcoal/10 bg-white p-6 shadow-sm sm:rounded-[34px] sm:p-10 lg:p-14">
+    <section id="story" className="w-full bg-woven-canvas py-14 sm:py-20 border-b border-charcoal/10">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-16">
         {/* Split Editorial Layout inspired by SushiZen 16s top composition */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Portrait Image */}
@@ -45,11 +44,7 @@ export function EditorialStory({ onDiscoverStory }: EditorialStoryProps) {
             transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center text-center lg:col-span-4"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.26em] text-terracotta">
-              SECTION 08 · BRAND PHILOSOPHY
-            </span>
-
-            <h2 className="mt-4 font-serif text-4xl font-semibold uppercase leading-[1.0] tracking-[-0.02em] text-charcoal sm:text-5xl">
+            <h2 className="font-serif text-4xl font-semibold uppercase leading-[1.0] tracking-[-0.02em] text-charcoal sm:text-5xl">
               MORE THAN JUST CLOTHING.
             </h2>
 
@@ -60,16 +55,15 @@ export function EditorialStory({ onDiscoverStory }: EditorialStoryProps) {
             </p>
 
             <p className="mt-3 text-xs leading-relaxed text-charcoal/60">
-              Developed in Chicago as an architectural uniform for creative movement—from morning studio sketches to midnight avenues.
+              Developed in India as an architectural uniform for creative movement—from morning studio sketches to midnight avenues.
             </p>
 
             <button
               type="button"
               onClick={onDiscoverStory}
-              className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+              className="group mt-7 inline-flex items-center justify-center rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
             >
               <span>Discover Our Story</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </motion.div>
 
@@ -84,7 +78,7 @@ export function EditorialStory({ onDiscoverStory }: EditorialStoryProps) {
             <div className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-stone shadow-md">
               <Image
                 src="/images/story-city.jpg"
-                alt="Two young adults walking down a sunlit Chicago sidewalk in neutral streetwear essentials"
+                alt="Two young adults walking down a sunlit city sidewalk in neutral streetwear essentials"
                 fill
                 sizes="(max-width: 1024px) 100vw, 400px"
                 className="object-cover transition-transform duration-700 hover:scale-105"

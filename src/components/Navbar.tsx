@@ -2,13 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, X, Heart, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { BrandEmblem } from "./BrandMark";
 
 interface NavbarProps {
-  wishlistCount: number;
+  wishlistCount?: number;
   onNavigate: (sectionId: string) => void;
-  onOpenStory: () => void;
+  onOpenStory?: () => void;
 }
 
 const NAV_LINKS = [
@@ -20,7 +20,6 @@ const NAV_LINKS = [
 ];
 
 export function Navbar({
-  wishlistCount,
   onNavigate,
   onOpenStory,
 }: NavbarProps) {
@@ -30,7 +29,7 @@ export function Navbar({
   const drawerRef = useRef<HTMLDialogElement>(null);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 48);
+    setScrolled(latest > 32);
   });
 
   useEffect(() => {
@@ -79,23 +78,28 @@ export function Navbar({
     onNavigate(target);
   };
 
+  const handleStoryClick = () => {
+    setDrawerOpen(false);
+    if (onOpenStory) {
+      onOpenStory();
+    } else {
+      onNavigate("#story");
+    }
+  };
+
   return (
     <>
       <motion.header
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled ? "px-3 pt-3 sm:px-6" : "px-5 pt-5 sm:px-10 sm:pt-7"
+        transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
+          scrolled
+            ? "border-b border-charcoal/10 bg-ivory/95 py-3.5 text-charcoal shadow-sm backdrop-blur-md"
+            : "border-b-0 bg-transparent py-5 sm:py-7 text-white"
         }`}
       >
-        <div
-          className={`mx-auto flex max-w-[1380px] items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 ${
-            scrolled
-              ? "border border-charcoal/10 bg-ivory/90 shadow-lg backdrop-blur-md"
-              : "border border-white/20 bg-charcoal/30 text-white backdrop-blur-md"
-          }`}
-        >
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 sm:px-12 lg:px-16">
           {/* Brand Emblem + Wordmark */}
           <a
             href="#hero"
@@ -103,7 +107,7 @@ export function Navbar({
               e.preventDefault();
               onNavigate("#hero");
             }}
-            className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta rounded-full"
+            className="flex items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
           >
             <BrandEmblem
               className="h-7 w-7"
@@ -119,77 +123,43 @@ export function Navbar({
             </span>
           </a>
 
-          {/* Desktop Nav Links */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 lg:flex"
-          >
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.target}
-                href={item.target}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.target);
-                }}
-                className={`text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+          {/* Right Side: Desktop Navigation Links & Mobile Hamburger */}
+          <div className="flex items-center gap-6 sm:gap-8">
+            <nav
+              aria-label="Primary navigation"
+              className="hidden items-center gap-7 lg:flex xl:gap-8"
+            >
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.target}
+                  href={item.target}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.target);
+                  }}
+                  className={`text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
+                    scrolled
+                      ? "text-charcoal/75 hover:text-terracotta"
+                      : "text-white/90 hover:text-white drop-shadow-sm"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={handleStoryClick}
+                className={`text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
                   scrolled
                     ? "text-charcoal/75 hover:text-terracotta"
-                    : "text-white/85 hover:text-white"
+                    : "text-white/90 hover:text-white drop-shadow-sm"
                 }`}
               >
-                {item.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={onOpenStory}
-              className={`text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
-                scrolled
-                  ? "text-charcoal/75 hover:text-terracotta"
-                  : "text-white/85 hover:text-white"
-              }`}
-            >
-              Our Story
-            </button>
-          </nav>
+                Our Story
+              </button>
+            </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onNavigate("#shop-the-look")}
-              aria-label={`Saved wishlist items: ${wishlistCount}`}
-              className={`relative flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
-                scrolled
-                  ? "border-charcoal/15 bg-white text-charcoal hover:border-terracotta hover:text-terracotta"
-                  : "border-white/25 bg-white/10 text-white hover:bg-white/20"
-              }`}
-            >
-              <Heart
-                className={`h-3.5 w-3.5 ${
-                  wishlistCount > 0 ? "fill-terracotta text-terracotta" : ""
-                }`}
-              />
-              <span>{wishlistCount}</span>
-            </button>
-
-            <a
-              href="#collection"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("#collection");
-              }}
-              className={`hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-all sm:inline-flex ${
-                scrolled
-                  ? "bg-terracotta text-white hover:bg-charcoal"
-                  : "bg-terracotta text-white hover:bg-white hover:text-charcoal"
-              }`}
-            >
-              <span>Explore</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-
+            {/* Mobile Navigation Toggle Button */}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -198,8 +168,8 @@ export function Navbar({
               aria-controls="mobile-nav-drawer"
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors lg:hidden ${
                 scrolled
-                  ? "border-charcoal/15 bg-white text-charcoal"
-                  : "border-white/25 bg-white/10 text-white"
+                  ? "border-charcoal/15 bg-white text-charcoal hover:bg-charcoal/5"
+                  : "border-white/30 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm"
               }`}
             >
               <Menu className="h-4 w-4" />
@@ -208,7 +178,7 @@ export function Navbar({
         </div>
       </motion.header>
 
-      {/* Mobile Navigation Drawer (<dialog>) */}
+      {/* Mobile Navigation Drawer */}
       <dialog
         id="mobile-nav-drawer"
         ref={drawerRef}
@@ -237,7 +207,7 @@ export function Navbar({
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"
                 autoFocus
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:bg-terracotta hover:border-terracotta"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -259,15 +229,11 @@ export function Navbar({
                       {item.label}
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-ivory/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta" />
                 </button>
               ))}
               <button
                 type="button"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  onOpenStory();
-                }}
+                onClick={handleStoryClick}
                 className="group flex items-center justify-between rounded-2xl px-3 py-3.5 text-left transition-colors hover:bg-ivory/10"
               >
                 <span className="flex items-baseline gap-4">
@@ -278,7 +244,6 @@ export function Navbar({
                     Our Story
                   </span>
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-ivory/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta" />
               </button>
             </nav>
           </div>
@@ -286,11 +251,10 @@ export function Navbar({
           <div className="space-y-4 border-t border-ivory/15 pt-6">
             <button
               type="button"
-              onClick={() => handleLinkClick("#newsletter")}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-beige hover:text-charcoal"
+              onClick={() => handleLinkClick("#collection")}
+              className="flex w-full items-center justify-center rounded-full bg-terracotta px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-beige hover:text-charcoal"
             >
-              <span>Join Drops & Lookbook</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <span>Explore Collection</span>
             </button>
             <p className="text-center text-[11px] tracking-wider text-ivory/55">
               Worn Your Way. Made for the City.

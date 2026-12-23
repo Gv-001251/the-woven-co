@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { BRAND_STATS } from "@/data/woven";
 
 interface BrandStatsProps {
@@ -14,13 +13,13 @@ export function BrandStats({ onExploreClick }: BrandStatsProps) {
   const [years, styles, comfort, collections] = BRAND_STATS;
 
   return (
-    <section id="stats" className="px-3 py-8 sm:px-6 sm:py-12">
+    <section id="stats" className="w-full bg-white py-12 sm:py-16 lg:py-20 border-b border-charcoal/10">
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-[1400px] rounded-[28px] border border-charcoal/10 bg-white p-5 shadow-sm sm:rounded-[34px] sm:p-8 lg:p-10"
+        className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-16"
       >
         {/* Asymmetric Bento Grid inspired by SushiZen 6s frame */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
@@ -53,9 +52,6 @@ export function BrandStats({ onExploreClick }: BrandStatsProps) {
               <p className="max-w-sm text-sm leading-relaxed text-white/90 sm:text-base">
                 Every silhouette is milled, cut, and tested for real city cadence — balancing heavyweight structure with breathable all-day ease.
               </p>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white group-hover:text-terracotta">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
             </div>
 
             <div className="relative z-10 mt-12">
@@ -113,7 +109,7 @@ export function BrandStats({ onExploreClick }: BrandStatsProps) {
             >
               <Image
                 src="/images/stat-street.jpg"
-                alt="Woman in warm ivory oversized hoodie standing beside downtown Chicago limestone columns"
+                alt="Woman in warm ivory oversized hoodie standing beside modern architectural columns"
                 fill
                 sizes="(max-width: 640px) 100vw, 330px"
                 className="object-cover transition-transform duration-700 hover:scale-105"
@@ -159,11 +155,6 @@ export function BrandStats({ onExploreClick }: BrandStatsProps) {
               </motion.div>
             </div>
           </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-charcoal/55">
-          <span>* Fictional editorial brand statistics presented for demonstration.</span>
-          <span className="uppercase tracking-[0.16em]">Chicago Lookbook · 2026</span>
         </div>
       </motion.div>
     </section>

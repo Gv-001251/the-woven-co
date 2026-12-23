@@ -21,3 +21,5 @@ node_modules/
 
 # OS files
 .DS_Store
+*.log
+.dev-server.log

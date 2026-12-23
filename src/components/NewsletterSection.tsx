@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, AlertCircle, Mail } from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -57,31 +57,21 @@ export function NewsletterSection() {
   const showError = touched && Boolean(errorMessage);
 
   return (
-    <section id="newsletter" className="px-3 py-10 sm:px-6 sm:py-16">
+    <section id="newsletter" className="relative w-full overflow-hidden bg-charcoal text-ivory py-16 sm:py-24">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-charcoal px-6 py-14 text-ivory shadow-xl sm:rounded-[34px] sm:px-12 sm:py-20 lg:px-16"
+        className="relative mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-16"
       >
-        {/* Subtle Woven Stitch Decoration */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-4 rounded-[22px] border border-ivory/10 sm:inset-6 sm:rounded-[28px]"
-        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-terracotta/25 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-ivory/20 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-beige">
-            <Mail className="h-3.5 w-3.5 text-terracotta" />
-            <span>SECTION 09 · PRIVATE DROP ACCESS</span>
-          </span>
-
-          <h2 className="mt-5 font-serif text-4xl font-semibold uppercase leading-[0.98] tracking-[-0.02em] text-white sm:text-6xl">
+          <h2 className="font-serif text-4xl font-semibold uppercase leading-[0.98] tracking-[-0.02em] text-white sm:text-6xl">
             YOUR NEXT FAVOURITE LOOK STARTS HERE.
           </h2>
 
@@ -103,7 +93,7 @@ export function NewsletterSection() {
                     <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-beige" />
                     <div className="flex-1">
                       <h3 className="font-serif text-2xl font-semibold text-white">
-                        You&apos;re on the Chicago Dispatch List
+                        You&apos;re on the India Dispatch List
                       </h3>
                       <p className="mt-1.5 text-sm text-ivory/80">
                         Confirmed for <strong className="text-white">{submittedEmail}</strong>. You&apos;ll receive early lookbook previews and Capsule 04 release notes.
@@ -159,10 +149,9 @@ export function NewsletterSection() {
                     />
                     <button
                       type="submit"
-                      className="group inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="group inline-flex items-center justify-center rounded-full bg-terracotta px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span>Subscribe</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </button>
                   </div>
 

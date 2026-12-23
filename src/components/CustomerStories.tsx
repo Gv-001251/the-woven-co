@@ -3,27 +3,15 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star, ArrowLeft, ArrowRight } from "lucide-react";
+import { Star } from "lucide-react";
 import { CUSTOMER_STORIES } from "@/data/woven";
 
 export function CustomerStories() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const handlePrev = () => {
-    setActiveIndex((prev) =>
-      prev === 0 ? CUSTOMER_STORIES.length - 1 : prev - 1
-    );
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) =>
-      prev === CUSTOMER_STORIES.length - 1 ? 0 : prev + 1
-    );
-  };
-
   return (
-    <section id="stories" className="px-3 py-10 sm:px-6 sm:py-16">
-      <div className="mx-auto max-w-[1400px] rounded-[28px] border border-charcoal/10 bg-white p-6 shadow-sm sm:rounded-[34px] sm:p-10 lg:p-12">
+    <section id="stories" className="w-full bg-white py-14 sm:py-20 border-b border-charcoal/10">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-16">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -33,17 +21,10 @@ export function CustomerStories() {
           className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-terracotta">
-              SECTION 07 · COMMUNITY NOTES (SAMPLE)
-            </p>
-            <h2 className="mt-2 font-serif text-4xl font-semibold uppercase tracking-[-0.02em] text-charcoal sm:text-6xl">
+            <h2 className="font-serif text-4xl font-semibold uppercase tracking-[-0.02em] text-charcoal sm:text-6xl">
               WHAT PEOPLE ARE SAYING
             </h2>
           </div>
-
-          <p className="max-w-xs text-xs leading-relaxed text-charcoal/60">
-            Fictional sample community testimonials showcasing how Chicago creatives style The Woven Co.
-          </p>
         </motion.div>
 
         {/* Three Editorial Testimonial Cards (SushiZen 14s frame composition) */}
@@ -127,40 +108,22 @@ export function CustomerStories() {
           })}
         </div>
 
-        {/* Interactive Spotlight Controls (mirroring 14s bottom arrows) */}
-        <div className="mt-7 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous customer story"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/15 bg-ivory text-charcoal transition-colors hover:border-terracotta hover:bg-terracotta hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <div className="flex items-center gap-1.5 px-2">
-            {CUSTOMER_STORIES.map((story, idx) => (
-              <button
-                key={story.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Highlight story by ${story.name}`}
-                aria-pressed={idx === activeIndex}
-                className={`h-2 rounded-full transition-all ${
-                  idx === activeIndex
-                    ? "w-6 bg-terracotta"
-                    : "w-2 bg-charcoal/20 hover:bg-charcoal/40"
-                }`}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next customer story"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/15 bg-ivory text-charcoal transition-colors hover:border-terracotta hover:bg-terracotta hover:text-white"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
+        {/* Interactive Spotlight Controls */}
+        <div className="mt-7 flex items-center justify-center gap-2">
+          {CUSTOMER_STORIES.map((story, idx) => (
+            <button
+              key={story.id}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              aria-label={`Highlight story by ${story.name}`}
+              aria-pressed={idx === activeIndex}
+              className={`h-2.5 rounded-full transition-all ${
+                idx === activeIndex
+                  ? "w-8 bg-terracotta"
+                  : "w-2.5 bg-charcoal/20 hover:bg-charcoal/40"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

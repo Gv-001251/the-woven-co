@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
 import { BrandEmblem } from "./BrandMark";
 
 interface FooterProps {
@@ -16,9 +15,8 @@ export function Footer({
   onOpenStory,
 }: FooterProps) {
   return (
-    <footer className="px-3 pb-6 pt-6 sm:px-6 sm:pb-10">
-      {/* Warm Muted Beige/Ivory Footer Container inspired by SushiZen 16s bottom */}
-      <div className="mx-auto max-w-[1400px] rounded-[28px] border border-charcoal/10 bg-[#EAE1D5] px-6 py-10 text-charcoal sm:rounded-[34px] sm:px-12 sm:py-12">
+    <footer className="w-full bg-[#EAE1D5] border-t border-charcoal/10 px-6 py-12 sm:px-12 sm:py-16 lg:px-16 text-charcoal">
+      <div className="mx-auto max-w-[1440px]">
         {/* Top Row: Logo + Quick Navigation */}
         <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-center">
           <a
@@ -80,16 +78,6 @@ export function Footer({
             >
               Our Story
             </button>
-            <a
-              href="#newsletter"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("#newsletter");
-              }}
-              className="transition-colors hover:text-terracotta"
-            >
-              Newsletter
-            </a>
           </nav>
         </div>
 
@@ -103,10 +91,7 @@ export function Footer({
               Worn Your Way. Made for the City.
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-charcoal/75">
-              Contemporary Chicago streetwear combining everyday comfort, heavyweight natural textiles, and modern architectural lines.
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-charcoal/55">
-              Portfolio concept crafted by Lumer Labs as an international creative demonstration for JustEatUp.com.
+              Contemporary Indian streetwear combining everyday comfort, heavyweight natural textiles, and modern architectural lines.
             </p>
           </div>
 
@@ -160,19 +145,8 @@ export function Footer({
                 Dispatches &amp; Social
               </h3>
               <p className="mt-3 text-sm text-charcoal/75">
-                West Loop Studio · Chicago, IL
+                Design Studio · India
               </p>
-              <a
-                href="#newsletter"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate("#newsletter");
-                }}
-                className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta transition-colors hover:text-charcoal"
-              >
-                <span>Join the Drop Newsletter</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
             </div>
 
             {/* Social Media Links */}
@@ -221,7 +195,7 @@ export function Footer({
         {/* Bottom Copyright & Lumer Labs Credit */}
         <div className="flex flex-col justify-between gap-3 border-t border-charcoal/10 pt-6 text-xs text-charcoal/65 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} THE WOVEN CO. All rights reserved. Fictional Showcase.
+            © {new Date().getFullYear()} THE WOVEN CO. All rights reserved.
           </p>
           <p className="font-medium text-charcoal/80">
             Designed &amp; Developed by Lumer Labs.

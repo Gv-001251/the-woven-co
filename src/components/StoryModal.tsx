@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { X, ArrowUpRight, Layers, Sparkles, Compass } from "lucide-react";
+import { X, Layers, Sparkles, Compass } from "lucide-react";
 
 interface StoryModalProps {
   open: boolean;
@@ -74,7 +74,7 @@ export function StoryModal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
-              CHICAGO STUDIO NOTE · EST. 2021
+              INDIA STUDIO NOTE · EST. 2021
             </p>
             <h1
               id="story-modal-title"
@@ -107,7 +107,7 @@ export function StoryModal({
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone">
             <Image
               src="/images/story-city.jpg"
-              alt="Two young adults wearing layered neutral streetwear in downtown Chicago"
+              alt="Two young adults wearing layered neutral streetwear in India"
               fill
               sizes="(max-width: 640px) 100vw, 350px"
               className="object-cover"
@@ -116,7 +116,7 @@ export function StoryModal({
         </div>
 
         <p className="mt-6 text-sm leading-relaxed text-charcoal/80 sm:text-base">
-          Born along Chicago&apos;s limestone avenues and elevated transit corridors, THE WOVEN CO. approaches daily streetwear with architectural restraint. Instead of chasing seasonal noise, every capsule refines three foundations: heavyweight brushed French terry, enzyme-washed compact jersey, and weather-conscious urban outerwear.
+          Born along India&apos;s dynamic avenues and modern urban corridors, THE WOVEN CO. approaches daily streetwear with architectural restraint. Instead of chasing seasonal noise, every capsule refines three foundations: heavyweight brushed French terry, enzyme-washed compact jersey, and weather-conscious urban outerwear.
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -159,10 +159,9 @@ export function StoryModal({
               dialogRef.current?.close();
               onExploreCollection();
             }}
-            className="inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-terracotta"
+            className="inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-terracotta"
           >
             <span>Explore The Collection</span>
-            <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
       </div>

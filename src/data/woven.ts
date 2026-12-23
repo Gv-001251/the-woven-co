@@ -96,7 +96,7 @@ export const FEATURED_COLLECTIONS: CollectionCategory[] = [
     pieceCount: "09 Styles",
     fabricNote: "Combed Compact Jersey",
     image: "/images/cat-tshirts.jpg",
-    alt: "Model wearing a warm ivory heavyweight boxy T-shirt near Chicago limestone architecture",
+    alt: "Model wearing a warm ivory heavyweight boxy T-shirt near contemporary urban architecture",
   },
   {
     id: "urban-jackets",
@@ -107,7 +107,7 @@ export const FEATURED_COLLECTIONS: CollectionCategory[] = [
     pieceCount: "05 Styles",
     fabricNote: "Weather-Ready Twill",
     image: "/images/cat-jackets.jpg",
-    alt: "Model wearing a cropped deep charcoal urban jacket on a Chicago bridge",
+    alt: "Model wearing a cropped deep charcoal urban jacket on an urban city bridge",
   },
   {
     id: "everyday-essentials",
@@ -132,7 +132,7 @@ export const SHOP_PRODUCTS: ProductItem[] = [
     fabric: "480gsm Brushed French Terry — 100% Combed Cotton",
     fit: "Boxy drop-shoulder silhouette with double-lined hood",
     description:
-      "Cut for effortless layering across Chicago's shifting seasons. Features reinforced tonal flatlock seams, wide ribbed cuffs, and a structured double-layered hood.",
+      "Cut for effortless layering across India's shifting seasons. Features reinforced tonal flatlock seams, wide ribbed cuffs, and a structured double-layered hood.",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "Warm Ivory", hex: "#F5F1EB" },
@@ -204,7 +204,7 @@ export const STYLE_NAV_CATEGORIES: StyleNavCategory[] = [
   {
     id: "new-arrivals",
     title: "New Arrivals",
-    subtitle: "Autumn / Winter Chicago Capsule 03",
+    subtitle: "Autumn / Winter India Capsule",
     count: "12 Pieces",
     targetSection: "#shop-the-look",
     filterSlug: "all",
@@ -214,7 +214,7 @@ export const STYLE_NAV_CATEGORIES: StyleNavCategory[] = [
   {
     id: "hoodies-sweatshirts",
     title: "Hoodies & Sweatshirts",
-    subtitle: "480gsm Heavyweight Brushed Fleece",
+    subtitle: "Heavyweight Brushed Fleece",
     count: "08 Pieces",
     targetSection: "#shop-the-look",
     filterSlug: "hoodies",
@@ -224,7 +224,7 @@ export const STYLE_NAV_CATEGORIES: StyleNavCategory[] = [
   {
     id: "t-shirts",
     title: "T-Shirts",
-    subtitle: "290gsm Boxy Studio Jersey & Graphics",
+    subtitle: "Boxy Studio Jersey & Graphics",
     count: "09 Pieces",
     targetSection: "#shop-the-look",
     filterSlug: "t-shirts",
@@ -258,7 +258,7 @@ export const CUSTOMER_STORIES: TestimonialItem[] = [
     id: "story-noah",
     name: "Noah Mercer",
     handle: "@noahmercer.ch",
-    city: "West Loop, Chicago",
+    city: "Bandra West, Mumbai",
     rating: 5,
     quote:
       "The heavyweight studio tee layers cleanly under structured outerwear without bunching at the collar. Easily my most-worn foundation piece all season.",
@@ -270,24 +270,24 @@ export const CUSTOMER_STORIES: TestimonialItem[] = [
     id: "story-devon",
     name: "Devon Brooks",
     handle: "@devon.moves",
-    city: "Wicker Park, Chicago",
+    city: "Indiranagar, Bengaluru",
     rating: 5,
     quote:
       "Finally a boxy tee that nails the neckline and sleeve proportion. The warm ivory fabric feels substantial right out of the box without any stiffness.",
     wornPiece: "Urban Graphic Tee",
     image: "/images/review-2.jpg",
-    alt: "Customer walking through West Loop Chicago wearing the warm ivory Urban Graphic Tee",
+    alt: "Customer walking through the city wearing the warm ivory Urban Graphic Tee",
   },
   {
     id: "story-elena",
     name: "Julian Alvarez",
     handle: "@julian.arch",
-    city: "River North, Chicago",
+    city: "Hauz Khas, New Delhi",
     rating: 5,
     quote:
       "The Premium Street Jacket cuts the wind off the lakefront and pairs effortlessly over hoodies or tees. Quiet details, zero loud branding—exactly my uniform.",
     wornPiece: "Premium Street Jacket",
     image: "/images/review-3.jpg",
-    alt: "Customer wearing the Premium Street Jacket on a Chicago rooftop terrace at twilight",
+    alt: "Customer wearing the Premium Street Jacket on an urban rooftop terrace at twilight",
   },
 ];
