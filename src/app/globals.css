@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-charcoal: #191716;
+  --color-ivory: #f5f1eb;
+  --color-beige: #d8c9b9;
+  --color-terracotta: #a94738;
+  --color-terracotta-soft: #b86254;
+  --color-stone: #ebe3d7;
+  --color-white: #ffffff;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5f1eb;
+    color: #191716;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f5f1eb;
+    color: #191716;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #a94738;
+    color: #ffffff;
+  }
+}
+
+/* Subtle woven linen & tailor-stitch surface utilities */
+.bg-woven-canvas {
+  background-color: #f5f1eb;
+  background-image:
+    linear-gradient(to right, rgba(25, 23, 22, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 23, 22, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.stitch-border {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(25, 23, 22, 0.22) 0,
+    rgba(25, 23, 22, 0.22) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 1px;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(25, 23, 22, 0.62);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog[open] {
+  animation: dialogReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
+
+/* Post-interaction form validation (:user-invalid / :user-valid) */
+.newsletter-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #a94738;
+  background-color: rgba(169, 71, 56, 0.06);
+}
+
+.newsletter-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #2f6b47;
+}
+
+/* Visually hidden helper for polite screen reader announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
